@@ -166,8 +166,16 @@ label p {
 
 #projects {
     column-width: 18rem;
-    column-gap: 2rem;
+    column-gap: 1rem;
     padding: 1rem;
+    width: 100%;
+}
+
+#skills {
+    column-width: 18rem;
+    column-gap: 1rem;
+    padding: 1rem;
+    width: 100%;
 }
 
 @keyframes flip-in {
@@ -183,7 +191,7 @@ label p {
 }
 
 #projects a {
-    width: 100%;
+    width: stretch;
     break-inside: avoid;
     margin-bottom: 16px;
     background-color: #024b;
@@ -200,6 +208,29 @@ label p {
     -moz-user-select: none;
 }
 
+#skills div {
+    width: stretch;
+    break-inside: avoid;
+    margin-bottom: 16px;
+    background-color: #024b;
+    box-shadow: 0 0 0px #0000;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    transform: scale(1);
+    animation: flip-in 1s cubic-bezier(0.19, 1, 0.22, 1) calc(var(--i) * 0.05s) backwards;
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.5s cubic-bezier(0.19, 1, 0.22, 1), background 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    user-select: none;
+    -moz-user-select: none;
+}
+
+#skills ul {
+    margin: 0.2rem 0;
+    font-size: 1.25rem;
+}
+
 #projects a:not(:has(p.unreleased)) {
     cursor: pointer;
 }
@@ -213,7 +244,7 @@ label p {
     font-size: 1rem;
 }
 
-p.tag {
+.tag {
     display: inline;
     font-weight: normal;
     font-size: 1.25rem;
@@ -221,22 +252,36 @@ p.tag {
     margin: 0.2rem 0 0.2rem 0.5rem;
     border-radius: 0.25rem;
     background: #8088;
+    font-size: 1rem;
 }
 
-p.tag.tag-web {
+.tag.tag-web {
     background: #0488;
 }
 
-p.tag.tag-helper {
+.tag.tag-helper {
     background: #4088;
 }
 
-p.tag.tag-game {
+.tag.tag-game {
     background: #1848;
 }
 
-p.tag.tag-wip {
+.tag.tag-finished {
+    background: #4f48;
+}
+
+.tag.tag-wip {
     background: #8808;
+}
+.tag.tag-advanced {
+    background: #0808;
+}
+.tag.tag-intermediate {
+    background: #8808;
+}
+.tag.tag-beginner {
+    background: #8408;
 }
 
 @keyframes unreleased {
@@ -297,21 +342,14 @@ input[type="radio"] {
     font-size: 1.25rem;
 }
 
-.l1 {
-    animation: slide-in-up 2s cubic-bezier(0.19, 1, 0.22, 1) 0.2s both;
-}
-
-.l2 {
-    animation: slide-in-up 2s cubic-bezier(0.19, 1, 0.22, 1) 0.3s both;
-}
-
-.l3 {
-    animation: slide-in-up 2s cubic-bezier(0.19, 1, 0.22, 1) 0.4s both;
+.ltab {
+    animation: slide-in-up 2s cubic-bezier(0.19, 1, 0.22, 1) calc(0.2s + var(--i) * 0.1s) both;
 }
 
 #t1:checked~nav .l1,
 #t2:checked~nav .l2,
 #t3:checked~nav .l3,
+#t4:checked~nav .l4,
 #t-yt:checked~#socialtabs .s-yt,
 #t-tw:checked~#socialtabs .s-tw,
 #t-rb:checked~#socialtabs .s-rb,
@@ -325,6 +363,7 @@ input[type="radio"] {
 #t1:checked~nav .l1 p,
 #t2:checked~nav .l2 p,
 #t3:checked~nav .l3 p,
+#t4:checked~nav .l4 p,
 #t-yt:checked~#socialtabs .s-yt p,
 #t-tw:checked~#socialtabs .s-tw p,
 #t-rb:checked~#socialtabs .s-rb p,
@@ -337,6 +376,7 @@ input[type="radio"] {
 
 #t1:checked~#panels .p1,
 #t2:checked~#panels .p2,
+#t3:checked~#panels .p3,
 #t-yt:checked~#socialpanels .p-yt,
 #t-tw:checked~#socialpanels .p-tw,
 #t-rb:checked~#socialpanels .p-rb,
@@ -349,7 +389,7 @@ input[type="radio"] {
     animation: small-slide-in-up 1s cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 
-#t3:checked~#panels .p3 {
+#t4:checked~#panels .p4 {
     display: flex;
     transform-origin: top center;
     animation: small-slide-in-up 1s cubic-bezier(0.19, 1, 0.22, 1) both;
@@ -435,19 +475,15 @@ a:hover:not(.ignore) {
         animation: simple-fade-in 2s cubic-bezier(0.19, 1, 0.22, 1) 0.1s forwards;
     }
 
-    .l1 {
-        animation: simple-fade-in 2s cubic-bezier(0.19, 1, 0.22, 1) 0.2s both;
-    }
-
-    .l2 {
-        animation: simple-fade-in 2s cubic-bezier(0.19, 1, 0.22, 1) 0.3s both;
-    }
-
-    .l3 {
-        animation: simple-fade-in 2s cubic-bezier(0.19, 1, 0.22, 1) 0.4s both;
+    .ltab {
+        animation: simple-fade-in 2s cubic-bezier(0.19, 1, 0.22, 1) calc(0.2s + var(--i) * 0.1s) both;
     }
 
     #projects a {
+        animation: simple-fade-in 1s cubic-bezier(0.19, 1, 0.22, 1) calc(var(--i) * 0.05s) backwards;
+    }
+
+    #skills div {
         animation: simple-fade-in 1s cubic-bezier(0.19, 1, 0.22, 1) calc(var(--i) * 0.05s) backwards;
     }
 }
